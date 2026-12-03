@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misión Horizonte Rojo — Historia de la Exploración a Marte</title>
+    <!-- Tailwind CSS para estilos responsivos modernos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tipografía moderna y técnica: Space Grotesk, Inter y JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        space: {
+                            void: '#0B0F19',
+                            panel: '#131B2E',
+                            border: '#1E293B'
+                        },
+                        mars: {
+                            DEFAULT: '#E85D2A',
+                            glow: '#FF7847'
+                        },
+                        cyan: {
+                            tech: '#38BDF8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo sutil de estrellas y cuadrícula técnica retro-futurista */
+        body {
+            background-color: #0B0F19;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(232, 93, 42, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(56, 189, 248, 0.07) 0%, transparent 40%),
+                linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+        }
+        /* Animación de pulso de señal de radio */
+        @keyframes radarPing {
+            0% { transform: scale(0.8); opacity: 0.9; }
+            100% { transform: scale(2.4); opacity: 0; }
+        }
+        .animate-radar {
+            animation: radarPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-200 font-sans antialiased selection:bg-mars selection:text-white">
+
+    <!-- 1. BARRA DE NAVEGACIÓN FIJA -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-space-void/90 backdrop-blur-md border-b border-space-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Identidad Visual -->
+                <a href="#inicio" class="flex items-center space-x-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-mars/20 border border-mars flex items-center justify-center group-hover:bg-mars transition-colors">
+                        <span class="w-3 h-3 rounded-full bg-mars group-hover:bg-white transition-colors"></span>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-lg tracking-wider uppercase text-white">Horizonte <span class="text-mars">Rojo</span></span>
+                        <span class="block text-[10px] font-mono text-cyan-tech tracking-widest uppercase">Archivo Aeroespacial</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-xs font-mono uppercase tracking-widest text-slate-300 hover:text-cyan-tech transition-colors">Inicio</a>
+                    <a href="#cronologia" class="text-xs font-mono uppercase tracking-widest text-slate-300 hover:text-cyan-tech transition-colors">Cronología</a>
+                    <a href="#rovers" class="text-xs font-mono uppercase tracking-widest text-slate-300 hover:text-cyan-tech transition-colors">Rovers</a>
+                    <a href="#simulador" class="px-4 py-2 rounded-md bg-space-panel border border-cyan-tech/50 text-cyan-tech text-xs font-mono uppercase tracking-widest hover:bg-cyan-tech hover:text-space-void transition-all">
+                        Simulador Telemetría
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="menu-toggle" aria-label="Abrir menú" class="md:hidden p-2 rounded-md text-slate-300 hover:bg-space-panel border border-space-border">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-nav" class="hidden md:hidden bg-space-panel border-b border-space-border px-4 pt-3 pb-6 space-y-3">
+            <a href="#inicio" class="block py-2 text-sm font-mono uppercase tracking-wider text-slate-200 hover:text-mars">01. Inicio</a>
+            <a href="#cronologia" class="block py-2 text-sm font-mono uppercase tracking-wider text-slate-200 hover:text-mars">02. Cronología de Misiones</a>
+            <a href="#rovers" class="block py-2 text-sm font-mono uppercase tracking-wider text-slate-200 hover:text-mars">03. Flota de Rovers</a>
+            <a href="#simulador" class="block py-2 text-sm font-mono uppercase tracking-wider text-cyan-tech font-semibold">04. Simulador Tierra-Marte</a>
+        </div>
+    </header>
+
+    <!-- 2. SECCIÓN HERO RETRO-FUTURISTA -->
+    <section id="inicio" class="pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-space-border overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Columna Texto (7 cols) -->
+                <div class="lg:col-span-7 space-y-7">
+                    <div class="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-space-panel border border-space-border">
+                        <span class="w-2 h-2 rounded-full bg-cyan-tech animate-pulse"></span>
+                        <span class="text-xs font-mono uppercase tracking-widest text-cyan-tech">SISTEMA SOL-04 // EXPLORACIÓN INTERPLANETARIA</span>
+                    </div>
+
+                    <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl leading-[1.08] tracking-tight text-white">
+                        LA CONQUISTA DEL <span class="text-mars">HORIZONTE ROJO</span>.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300/90 max-w-2xl leading-relaxed font-light">
+                        Desde los primeros sobrevuelos granulados de la sonda Mariner 4 en 1965 hasta los laboratorios nucleares autónomos que hoy recorren los antiguos deltas fluviales de Marte.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#cronologia" class="px-7 py-3.5 rounded-md bg-mars text-white font-display font-bold uppercase tracking-wider text-sm hover:bg-mars-glow transition-all shadow-lg shadow-mars/20">
+                            Explorar Cronología
+                        </a>
+                        <a href="#simulador" class="px-7 py-3.5 rounded-md bg-space-panel border border-space-border text-cyan-tech font-mono uppercase tracking-wider text-sm hover:border-cyan-tech transition-all">
+                            Probar Señal de Radio &rarr;
+                        </a>
+                    </div>
+
+                    <!-- Indicadores Orbitales -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-space-border">
+                        <div>
+                            <span class="block font-mono text-xs text-slate-400 uppercase">Gravedad</span>
+                            <span class="font-display font-bold text-2xl sm:text-3xl text-white">3.72 <span class="text-sm font-mono text-mars">m/s²</span></span>
+                        </div>
+                        <div>
+                            <span class="block font-mono text-xs text-slate-400 uppercase">Duración Sol</span>
+                            <span class="font-display font-bold text-2xl sm:text-3xl text-white">24h <span class="text-sm font-mono text-cyan-tech">39m</span></span>
+                        </div>
+                        <div>
+                            <span class="block font-mono text-xs text-slate-400 uppercase">Distancia Media</span>
+                            <span class="font-display font-bold text-2xl sm:text-3xl text-white">225 <span class="text-sm font-mono text-mars">M km</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Visual: Diagrama Orbital SVG de Marte (5 cols) -->
+                <div class="lg:col-span-5">
+                    <div class="bg-space-panel border border-space-border rounded-xl p-6 shadow-2xl relative">
+                        <div class="flex justify-between items-center text-[11px] font-mono text-slate-400 mb-4 border-b border-space-border pb-3">
+                            <span>TELEMETRÍA // ORBITADOR-01</span>
+                            <span class="text-cyan-tech">LAT: 18.38° N | LON: 77.58° E</span>
+                        </div>
+
+                        <!-- Ilustración SVG Vectorial de Marte y Órbitas -->
+                        <svg viewBox="0 0 400 360" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="marsSphere" cx="35%" cy="35%" r="65%">
+                                    <stop offset="0%" stop-color="#FF7847"/>
+                                    <stop offset="55%" stop-color="#E85D2A"/>
+                                    <stop offset="100%" stop-color="#5C1D09"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Órbitas técnicas -->
+                            <ellipse cx="200" cy="180" rx="175" ry="62" transform="rotate(-18 200 180)" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="5 5" opacity="0.55"/>
+                            <ellipse cx="200" cy="180" rx="145" ry="145" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+                            <!-- Planeta Marte -->
+                            <circle cx="200" cy="180" r="88" fill="url(#marsSphere)"/>
+                            
+                            <!-- Casquete polar norte -->
+                            <path d="M168 98 Q200 112 232 98 A88 88 0 0 0 168 98 Z" fill="#F8FAFC" opacity="0.85"/>
+                            
+                            <!-- Accidentes geográficos estilizados (Valles Marineris) -->
+                            <path d="M135 185 Q185 198 245 178 Q210 205 145 195 Z" fill="#431407" opacity="0.65"/>
+                            <circle cx="155" cy="145" r="14" fill="#9A3412" opacity="0.45"/>
+
+                            <!-- Satélite en órbita -->
+                            <g transform="translate(335, 128)">
+                                <circle cx="0" cy="0" r="5" fill="#38BDF8"/>
+                                <rect x="-14" y="-2" width="9" height="4" fill="#38BDF8" opacity="0.8"/>
+                                <rect x="5" y="-2" width="9" height="4" fill="#38BDF8" opacity="0.8"/>
+                                <circle cx="0" cy="0" r="12" fill="none" stroke="#38BDF8" stroke-width="1" opacity="0.6"/>
+                            </g>
+
+                            <!-- Retícula HUD -->
+                            <line x1="20" y1="180" x2="55" y2="180" stroke="#38BDF8" stroke-width="1"/>
+                            <line x1="345" y1="180" x2="380" y2="180" stroke="#38BDF8" stroke-width="1"/>
+                            <line x1="200" y1="20" x2="200" y2="50" stroke="#38BDF8" stroke-width="1"/>
+                            <line x1="200" y1="310" x2="200" y2="340" stroke="#38BDF8" stroke-width="1"/>
+                        </svg>
+
+                        <div class="mt-4 pt-3 border-t border-space-border flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400">CRÁTER JEZERO // OBJETIVO ACTIVO</span>
+                            <span class="text-mars font-semibold">ENLACE NOMINAL</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CRONOLOGÍA INTERACTIVA DE MISIONES -->
+    <section id="cronologia" class="py-24 border-b border-space-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-cyan-tech">01 // Bitácora Histórica</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">CRONOLOGÍA DE MISIONES</h2>
+                </div>
+                <p class="text-slate-400 max-w-md text-sm">
+                    Selecciona una década o hito espacial para inspeccionar los logros científicos y las naves que abrieron el camino hacia Marte.
+                </p>
+            </div>
+
+            <!-- Selector de Hitos (Botones interactivos) -->
+            <div id="timeline-tabs" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-10">
+                <!-- Se genera dinámicamente desde JS -->
+            </div>
+
+            <!-- Panel Detallado del Hito Seleccionado -->
+            <div id="timeline-display" class="bg-space-panel border border-space-border rounded-xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-all">
+                <!-- Contenido inyectado por JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TARJETAS DE ROVERS CON ESPECIFICACIONES TÉCNICAS -->
+    <section id="rovers" class="py-24 border-b border-space-border bg-space-panel/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-mars">02 // Ingeniería Robótica</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">FLOTA DE ROVERS</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button class="rover-filter active px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider bg-mars text-white transition-all" data-status="all">Todos</button>
+                    <button class="rover-filter px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider bg-space-panel border border-space-border text-slate-300 hover:border-cyan-tech transition-all" data-status="activo">Activos</button>
+                    <button class="rover-filter px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider bg-space-panel border border-space-border text-slate-300 hover:border-cyan-tech transition-all" data-status="completado">Misión Completada</button>
+                </div>
+            </div>
+
+            <!-- Grid de Rovers -->
+            <div id="rovers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Tarjetas renderizadas desde JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SIMULADOR INTERACTIVO DE DISTANCIA Y COMUNICACIÓN TIERRA-MARTE -->
+    <section id="simulador" class="py-24 border-b border-space-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span class="text-xs font-mono uppercase tracking-widest text-cyan-tech">03 // Laboratorio Interactivo</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">SIMULADOR DE TELEMETRÍA TIERRA–MARTE</h2>
+                <p class="text-slate-400 mt-3 max-w-2xl text-sm sm:text-base">
+                    Debido a las órbitas elípticas de ambos planetas, la distancia varía entre 54.6 millones y 401 millones de kilómetros. Ajusta la separación orbital y envía una señal de radio a la velocidad de la luz (<span class="font-mono text-cyan-tech">299,792 km/s</span>).
+                </p>
+            </div>
+
+            <div class="bg-space-panel border border-space-border rounded-xl p-6 sm:p-10 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <!-- Controles y Lecturas (6 cols) -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="distance-slider" class="text-xs font-mono uppercase tracking-wider text-slate-300">
+                                    Separación Orbital Actual
+                                </label>
+                                <span id="distance-value" class="font-mono font-bold text-lg text-mars">225.0 Millones km</span>
+                            </div>
+                            <input 
+                                type="range" 
+                                id="distance-slider" 
+                                min="55" 
+                                max="401" 
+                                value="225" 
+                                class="w-full h-2 bg-space-void rounded-lg appearance-none cursor-pointer accent-mars"
+                            >
+                            <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-2">
+                                <span>Oposición Cercana (55M km)</span>
+                                <span>Conjunción Solar (401M km)</span>
+                            </div>
+                        </div>
+
+                        <!-- Botones rápidos de escenario orbital -->
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" class="preset-btn px-3 py-1.5 rounded bg-space-void border border-space-border text-xs font-mono text-slate-300 hover:border-cyan-tech" data-dist="55">Aproximación Máxima</button>
+                            <button type="button" class="preset-btn px-3 py-1.5 rounded bg-space-void border border-space-border text-xs font-mono text-slate-300 hover:border-cyan-tech" data-dist="225">Distancia Media</button>
+                            <button type="button" class="preset-btn px-3 py-1.5 rounded bg-space-void border border-space-border text-xs font-mono text-slate-300 hover:border-cyan-tech" data-dist="401">Oposición Lejana</button>
+                        </div>
+
+                        <!-- Panel de métricas calculadas en tiempo real -->
+                        <div class="grid grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 rounded-lg bg-space-void border border-space-border">
+                                <span class="block text-[11px] font-mono text-slate-400 uppercase">Retardo Solo Ida</span>
+                                <span id="one-way-time" class="font-display font-bold text-2xl text-cyan-tech mt-1 block">12m 30s</span>
+                            </div>
+                            <div class="p-4 rounded-lg bg-space-void border border-space-border">
+                                <span class="block text-[11px] font-mono text-slate-400 uppercase">Ida y Vuelta (Ping)</span>
+                                <span id="round-trip-time" class="font-display font-bold text-2xl text-white mt-1 block">25m 00s</span>
+                            </div>
+                        </div>
+
+                        <!-- Acción de envío de paquete de datos -->
+                        <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+                            <button id="send-ping-btn" class="px-6 py-3.5 rounded-md bg-cyan-tech text-space-void font-display font-bold uppercase tracking-wider text-xs hover:bg-white transition-all">
+                                Transmitir Paquete de Comando
+                            </button>
+                            <span id="ping-status" class="text-xs font-mono text-slate-400">
+                                Estado: En espera de transmisión...
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Visualizador Gráfico de Señal Tierra -> Marte (6 cols) -->
+                    <div class="lg:col-span-6 bg-space-void border border-space-border rounded-xl p-6">
+                        <div class="flex justify-between text-[11px] font-mono text-slate-400 mb-6">
+                            <span>DSN // RED DEL ESPACIO PROFUNDO</span>
+                            <span id="au-display" class="text-cyan-tech">1.50 UA</span>
+                        </div>
+
+                        <!-- Representación visual del trayecto de la onda -->
+                        <div class="relative py-10 flex items-center justify-between px-4">
+                            <!-- Planeta Tierra -->
+                            <div class="relative z-10 flex flex-col items-center">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-700 shadow-lg shadow-cyan-500/30 flex items-center justify-center">
+                                    <span class="text-[10px] font-mono font-bold text-white">TRS</span>
+                                </div>
+                                <span class="text-xs font-mono text-slate-300 mt-2">TIERRA</span>
+                            </div>
+
+                            <!-- Línea de transmisión y pulso animado -->
+                            <div class="flex-1 mx-4 relative h-1 bg-space-border rounded overflow-visible flex items-center">
+                                <div id="signal-beam" class="h-full bg-cyan-tech transition-all duration-300" style="width: 50%;"></div>
+                                <!-- Pulso viajero -->
+                                <div id="signal-packet" class="hidden absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-white shadow-[0_0_12px_#38BDF8]"></div>
+                            </div>
+
+                            <!-- Planeta Marte -->
+                            <div class="relative z-10 flex flex-col items-center">
+                                <div id="mars-receiver" class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-400 to-red-800 shadow-lg shadow-mars/30 flex items-center justify-center relative">
+                                    <span class="text-[10px] font-mono font-bold text-white">MRS</span>
+                                </div>
+                                <span class="text-xs font-mono text-mars mt-2">MARTE</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-3.5 rounded bg-space-panel/80 border border-space-border text-xs font-mono text-slate-300 leading-relaxed">
+                            <span class="text-mars font-semibold">NOTA TÉCNICA:</span> Debido a este desfase temporal de varios minutos, los rovers no pueden conducirse con un joystick en tiempo real; utilizan navegación autónoma por visión estereoscópica.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PIE DE PÁGINA -->
+    <footer class="py-12 bg-space-void text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono">
+            <div class="flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-mars"></span>
+                <span class="text-white font-bold uppercase tracking-wider">Misión Horizonte Rojo</span>
+                <span>— Sitio Web Estático (HTML5 + Tailwind + JS)</span>
+            </div>
+            <p>Listo para despliegue directo en GitHub Pages &copy; 2026</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT PURO PARA INTERACTIVIDAD EN FRONTEND -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. MENÚ RESPONSIVO MÓVIL ---
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+
+            menuToggle.addEventListener('click', () => {
+                mobileNav.classList.toggle('hidden');
+            });
+
+            mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileNav.classList.add('hidden'));
+            });
+
+            // --- 2. CRONOLOGÍA INTERACTIVA DE MISIONES ---
+            const timelineData = [
+                {
+                    year: "1965",
+                    mission: "Mariner 4",
+                    agency: "NASA (EE. UU.)",
+                    type: "Primer Sobrevuelo Exitoso",
+                    summary: "Tras 228 días de viaje, Mariner 4 realizó el primer sobrevuelo exitoso de Marte, transmitiendo las primeras 21 fotografías cercanas de otro planeta y revelando un mundo lleno de cráteres.",
+                    milestone: "21 imágenes transmitidas a 8.33 bits por segundo.",
+                    altitude: "9,846 km sobre la superficie"
+                },
+                {
+                    year: "1976",
+                    mission: "Viking 1 y Viking 2",
+                    agency: "NASA (EE. UU.)",
+                    type: "Primer Aterrizaje Operativo",
+                    summary: "Las sondas Viking combinaron orbitadores y módulos de aterrizaje. Enviaron las primeras panorámicas a color desde la superficie marciana y realizaron experimentos biológicos en el suelo.",
+                    milestone: "Más de 6 años de operación continua en Chryse Planitia.",
+                    altitude: "Superficie (0 km)"
+                },
+                {
+                    year: "1997",
+                    mission: "Mars Pathfinder & Sojourner",
+                    agency: "NASA / JPL",
+                    type: "Primer Rover Planetario",
+                    summary: "Utilizando un innovador sistema de bolsas de aire (airbags) para amortiguar el impacto, desplegó a Sojourner, el primer vehículo robótico con ruedas en explorar otro planeta.",
+                    milestone: "10.6 kg de peso y 100 metros recorridos con éxito.",
+                    altitude: "Ares Vallis"
+                },
+                {
+                    year: "2012",
+                    mission: "Mars Science Laboratory (Curiosity)",
+                    agency: "NASA / JPL",
+                    type: "Laboratorio Móvil Nuclear",
+                    summary: "Descendido mediante la maniobra 'Sky Crane' (grúa aérea), Curiosity demostró que el cráter Gale albergó antiguos lagos de agua dulce con condiciones químicas favorables para la vida microbiana.",
+                    milestone: "Impulsado por generador termoeléctrico de radioisótopos.",
+                    altitude: "Cráter Gale / Monte Sharp"
+                },
+                {
+                    year: "2021",
+                    mission: "Perseverance & Ingenuity",
+                    agency: "NASA / JPL",
+                    type: "Astrobiología y Vuelo Aéreo",
+                    summary: "Equipado con taladro recolector de muestras y el helicóptero Ingenuity, que logró el primer vuelo propulsado y controlado en otro planeta, abriendo la era de la exploración aérea extraterrestre.",
+                    milestone: "72 vuelos realizados por Ingenuity en atmósfera tenue.",
+                    altitude: "Cráter Jezero"
+                }
+            ];
+
+            const timelineTabs = document.getElementById('timeline-tabs');
+            const timelineDisplay = document.getElementById('timeline-display');
+
+            function renderTimelineItem(index) {
+                const item = timelineData[index];
+
+                // Actualizar estado activo de los botones
+                document.querySelectorAll('.timeline-tab-btn').forEach((btn, i) => {
+                    if (i === index) {
+                        btn.className = 'timeline-tab-btn p-4 rounded-lg border border-mars bg-mars/15 text-left transition-all';
+                    } else {
+                        btn.className = 'timeline-tab-btn p-4 rounded-lg border border-space-border bg-space-panel hover:border-cyan-tech text-left transition-all';
+                    }
+                });
+
+                timelineDisplay.innerHTML = `
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded bg-space-void border border-space-border text-xs font-mono text-cyan-tech">
+                            <span>${item.agency}</span>
+                            <span>•</span>
+                            <span>${item.type}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-3xl sm:text-4xl text-white">
+                            <span class="text-mars">${item.year}</span> — ${item.mission}
+                        </h3>
+                        <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                            ${item.summary}
+                        </p>
+                    </div>
+                    <div class="lg:col-span-5 bg-space-void border border-space-border rounded-lg p-6 space-y-4 font-mono text-xs">
+                        <div>
+                            <span class="text-slate-400 block uppercase">Hito Científico</span>
+                            <span class="text-white text-sm mt-1 block">${item.milestone}</span>
+                        </div>
+                        <div class="pt-3 border-t border-space-border">
+                            <span class="text-slate-400 block uppercase">Zona de Operación</span>
+                            <span class="text-cyan-tech text-sm mt-1 block">${item.altitude}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Crear botones de la cronología
+            timelineData.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.innerHTML = `
+                    <span class="block font-mono text-xs text-mars font-semibold">${item.year}</span>
+                    <span class="block font-display font-bold text-sm text-white truncate mt-0.5">${item.mission}</span>
+                `;
+                btn.addEventListener('click', () => renderTimelineItem(index));
+                timelineTabs.appendChild(btn);
+            });
+
+            renderTimelineItem(0);
+
+            // --- 3. TARJETAS DE ROVERS CON FILTRO ---
+            const roversData = [
+                {
+                    name: "Sojourner",
+                    year: "1997",
+                    status: "completado",
+                    mass: "10.6 kg",
+                    power: "Panel Solar",
+                    distance: "0.1 km",
+                    desc: "El pionero de 6 ruedas que validó la movilidad robótica sobre rocas marcianas."
+                },
+                {
+                    name: "Opportunity",
+                    year: "2004–2018",
+                    status: "completado",
+                    mass: "185 kg",
+                    power: "Paneles Solares",
+                    distance: "45.16 km",
+                    desc: "Diseñado para 90 soles, operó casi 15 años y batió el récord de distancia extraterrestre."
+                },
+                {
+                    name: "Curiosity",
+                    year: "2012–Presente",
+                    status: "activo",
+                    mass: "899 kg",
+                    power: "Nuclear (MMRTG)",
+                    distance: "> 32 km",
+                    desc: "Laboratorio químico móvil equipado con láser espectrómetro para analizar rocas."
+                },
+                {
+                    name: "Perseverance",
+                    year: "2021–Presente",
+                    status: "activo",
+                    mass: "1,025 kg",
+                    power: "Nuclear (MMRTG)",
+                    distance: "> 29 km",
+                    desc: "Busca biofirmas antiguas y sella tubos de muestras para su futuro retorno a la Tierra."
+                }
+            ];
+
+            const roversGrid = document.getElementById('rovers-grid');
+
+            function renderRovers(filter = 'all') {
+                roversGrid.innerHTML = '';
+                const list = filter === 'all' ? roversData : roversData.filter(r => r.status === filter);
+
+                list.forEach(rover => {
+                    const isActive = rover.status === 'activo';
+                    const badgeClass = isActive 
+                        ? 'bg-cyan-tech/15 text-cyan-tech border-cyan-tech/40' 
+                        : 'bg-slate-800 text-slate-400 border-slate-700';
+
+                    const card = document.createElement('article');
+                    card.className = 'bg-space-panel border border-space-border rounded-xl p-6 flex flex-col justify-between hover:border-mars transition-all';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="font-mono text-xs text-mars font-semibold">${rover.year}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase border ${badgeClass}">
+                                    ${isActive ? '● Activo' : 'Completado'}
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-white">${rover.name}</h3>
+                            <p class="text-xs text-slate-300/85 mt-3 leading-relaxed">${rover.desc}</p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-space-border space-y-2 font-mono text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Masa:</span>
+                                <span class="text-white">${rover.mass}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Energía:</span>
+                                <span class="text-white">${rover.power}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Odómetro:</span>
+                                <span class="text-cyan-tech">${rover.distance}</span>
+                            </div>
+                        </div>
+                    `;
+                    roversGrid.appendChild(card);
+                });
+            }
+
+            renderRovers('all');
+
+            document.querySelectorAll('.rover-filter').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.rover-filter').forEach(b => {
+                        b.className = 'rover-filter px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider bg-space-panel border border-space-border text-slate-300 hover:border-cyan-tech transition-all';
+                    });
+                    btn.className = 'rover-filter active px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider bg-mars text-white transition-all';
+                    renderRovers(btn.getAttribute('data-status'));
+                });
+            });
+
+            // --- 4. SIMULADOR DE DISTANCIA Y TELEMETRÍA ---
+            const slider = document.getElementById('distance-slider');
+            const distanceValue = document.getElementById('distance-value');
+            const oneWayTime = document.getElementById('one-way-time');
+            const roundTripTime = document.getElementById('round-trip-time');
+            const auDisplay = document.getElementById('au-display');
+            const signalBeam = document.getElementById('signal-beam');
+            const sendPingBtn = document.getElementById('send-ping-btn');
+            const pingStatus = document.getElementById('ping-status');
+            const signalPacket = document.getElementById('signal-packet');
+
+            const SPEED_OF_LIGHT_KM_S = 299792.458; // km/s
+            const KM_PER_AU = 149597870.7;
+
+            function formatSeconds(totalSeconds) {
+                const mins = Math.floor(totalSeconds / 60);
+                const secs = Math.round(totalSeconds % 60);
+                return `${mins}m ${secs < 10 ? '0' : ''}${secs}s`;
+            }
+
+            function updateTelemetry() {
+                const millionKm = parseFloat(slider.value);
+                const km = millionKm * 1_000_000;
+                const secondsOneWay = km / SPEED_OF_LIGHT_KM_S;
+                const au = km / KM_PER_AU;
+
+                distanceValue.textContent = `${millionKm.toFixed(1)} Millones km`;
+                oneWayTime.textContent = formatSeconds(secondsOneWay);
+                roundTripTime.textContent = formatSeconds(secondsOneWay * 2);
+                auDisplay.textContent = `${au.toFixed(2)} UA`;
+
+                // Ajustar barra visual proporcionalmente
+                const percentage = ((millionKm - 55) / (401 - 55)) * 85 + 15;
+                signalBeam.style.width = `${percentage}%`;
+            }
+
+            slider.addEventListener('input', updateTelemetry);
+
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    slider.value = btn.getAttribute('data-dist');
+                    updateTelemetry();
+                });
+            });
+
+            // Simulación visual de envío de onda de radio
+            let isTransmitting = false;
+            sendPingBtn.addEventListener('click', () => {
+                if (isTransmitting) return;
+                isTransmitting = true;
+
+                const millionKm = parseFloat(slider.value);
+                // Escalamos la duración visual entre 1s y 3.2s para una experiencia fluida
+                const animDuration = Math.max(1000, (millionKm / 401) * 3200);
+
+                pingStatus.textContent = "Transmitiendo paquete hacia Marte...";
+                pingStatus.className = "text-xs font-mono text-cyan-tech";
+
+                signalPacket.classList.remove('hidden');
+                signalPacket.style.transition = 'none';
+                signalPacket.style.left = '0%';
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        signalPacket.style.transition = `left ${animDuration}ms linear`;
+                        signalPacket.style.left = '96%';
+                    });
+                });
+
+                setTimeout(() => {
+                    pingStatus.textContent = `✓ Señal recibida en Marte (${oneWayTime.textContent} reales)`;
+                    pingStatus.className = "text-xs font-mono text-mars font-semibold";
+                    signalPacket.classList.add('hidden');
+                    isTransmitting = false;
+                }, animDuration);
+            });
+
+            updateTelemetry();
+        });
+    </script>
+</body>
+</html>
